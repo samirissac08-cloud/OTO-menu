@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTO - YOUR SPACE | Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #d4af37; /* ذهبي */
+            --bg-dark: #121212; /* أسود فاخر */
+            --bg-card: #1c1c1c; /* رمادي غامق للكروت */
+            --text-light: #ffffff;
+            --text-muted: #aaaaaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding-bottom: 40px;
+        }
+
+        /* الهيدر واللوجو */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(180deg, #1f1f1f 0%, var(--bg-dark) 100%);
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* شريط الأقسام (Icons Nav) */
+        .categories-container {
+            position: sticky;
+            top: 0;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+
+        .categories-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .categories-tabs {
+            display: inline-flex;
+            padding: 0 15px;
+            gap: 12px;
+        }
+
+        .tab-btn {
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+        }
+
+        .tab-btn.active i {
+            color: #000;
+        }
+
+        /* قائمة العناصر */
+        .menu-container {
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .menu-section {
+            display: none;
+        }
+
+        .menu-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* كارت الوجبة/المشروب */
+        .menu-item {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-right: 4px solid transparent;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: scale(1.01);
+            border-right-color: var(--primary-color);
+        }
+
+        .item-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #f5f5f5;
+        }
+
+        .item-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .item-price {
+            background-color: rgba(212, 175, 55, 0.15);
+            color: var(--primary-color);
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 1rem;
+            white-space: nowrap;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* الإضافات */
+        .addons-box {
+            background: #222;
+            border: 1px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .addons-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        .addons-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 2rem; }
+            .menu-item { padding: 12px 15px; }
+            .item-details h3 { font-size: 1rem; }
+            .item-price { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>OTO</h1>
+        <p>COFFEE • BAKERY • YOUR SPACE</p>
+    </header>
+
+    <div class="categories-container">
+        <div class="categories-tabs">
+            <button class="tab-btn active" onclick="openCategory(event, 'coffee-corner')">
+                <i class="fa-solid fa-coffee"></i> قهوة كورنر
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'hot-drinks')">
+                <i class="fa-solid fa-mug-hot"></i> مشروبات ساخنة
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'ice-drinks')">
+                <i class="fa-solid fa-glass-water-droplet"></i> مشروبات مثلجة
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'ice-frappe')">
+                <i class="fa-solid fa-frappe"></i> الفرابيه
+                      </button>
+            <button class="tab-btn" onclick="openCategory(event, 'fresh-juice')">
+                <i class="fa-solid fa-lemon"></i>  عصائر طبيعية و زبادي
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'cocktails')">
+                <i class="fa-solid fa-martini-glass-citrus"></i> كوكتيلات 
+                   </button>  
+       <button class="tab-btn" onclick="openCategory(event , 'smoothies')">
+                <i class="fa-solid fa-smooth"></i> 🥤 سموزي  
+                    </button>
+ 
+             <button class="tab-btn" onclick="openCategory(event , 'mojitos')">
+                <i class="fa-solid fa-moj"></i> الموهيتو 
+                     </button>
+            <button class="tab-btn" onclick="openCategory(event, 'soft-drinks')">
+                <i class="fa-solid fa-soda"></i> صودا
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'avocado-boba-drinks')">
+                <i class="fa-solid fa-seedling"></i> أفوكادو وبوبا
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'ice-cream-&-fruit-salad-section')">
+                <i class="fa-solid fa-ice-cream"></i> آيس كريم
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'milkshake')">
+                <i class="fa-solid fa-blender"></i> ميلك شيك ومادنس
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'desserts')">
+                <i class="fa-solid fa-cookie-bite"></i> الحلويات والديزيرت
+            </button>
+            <button class="tab-btn" onclick="openCategory(event, 'shisha')">
+                <i class="fa-solid fa-smog"></i> ركن الشيشة
+            </button>
+        </div>
+    </div>
+
+    <div class="menu-container">
+
+        <section id="coffee-corner" class="menu-section active">
+            <h2 class="section-title"><i class="fa-solid fa-coffee"></i> Coffee Corner</h2>
+            <div class="addons-box">
+                <h4>➕ الإضافات والبدائل:</h4>
+                <div class="addons-grid">
+                    <div>فليفر بوبا : 30 LE</div>
+                    <div> كب ثلج : 5 LE</div>
+                    <div>إسبرسو شوت: 30 LE</div>
+                    <div>آيس كريم : 35 LE</div>
+                    <div>كريمة مخفوقة: 20 LE</div>
+                </div>
+            </div>
+            <div class="menu-item"><div class="item-details"><h3>قهوة تركي (سنجل)</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>قهوة تركي (دبل)</h3></div><div class="item-price">45 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>قهوة تركي اسبشيال</h3></div><div class="item-price">50 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>قهوة فرنساوي</h3></div><div class="item-price">50 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>قهوة نكهات (فانيليا / كراميل / بندق )</h3></div><div class="item-price">55 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سبريسو ( سنجل )</h3></div><div class="item-price">55 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سبريسو ( دبل )</h3></div><div class="item-price">60 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>كابتشينو</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>لاتيه</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>فلات وايت</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سبانش لاتيه</h3></div><div class="item-price">80 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>موكا (دارك - وايت)</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ميكاتو</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>كراميل ميكاتو</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>امريكان كوفي</h3></div><div class="item-price">55 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>دارك كوفي</h3></div><div class="item-price">60 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سبريسو كونبانا</h3></div><div class="item-price">60 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>نسكافيه بلاك</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>نسكافيه حليب</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سبريسو بون بون</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ماتشا لاتيه </h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ماتشا كلاسيك</h3></div><div class="item-price">65 LE</div></div>
+        </section>
+
+        <section id="hot-drinks" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-mug-hot"></i> Hot Drinks</h2>
+            <div class="menu-item"><div class="item-details"><h3>شاي</h3></div><div class="item-price">25 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> شاي نعناع</h3></div><div class="item-price">25 LE</div></div>
+	        <div class="menu-item"><div class="item-details"><h3>شاي حليب</h3></div><div class="item-price">40 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شاي نكهات <p> (مانجا / خوخ / باشون / بلوبيري / فانيليا / كراميل / بندق) </p> </h3></div><div class="item-price">30 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>براد شاي</h3></div><div class="item-price">60 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شاي كرك</h3></div><div class="item-price">50 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ينسون</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>قرفة </h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>كركديه </h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>نعناع</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>زنجبيل </h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>قرفه حليب</h3></div><div class="item-price">45 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هوت سيدر</h3></div><div class="item-price">55 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هوت شوكلت</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هوت شوكلت قرفة</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هوت شوكلت مارشميلو</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هوت اوريو</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هوت لوتس</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> سحلب مكسرات <p>(بندق / كاجو / فستق / فول سوداني / لوز / جوز هند) </p></h3></div><div class="item-price">80 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سحلب فواكه</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سحلب مالتيزر</h3></div><div class="item-price">90 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>مكس اعشاب</h3></div><div class="item-price">45 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سحلب ساده</h3></div><div class="item-price">60 LE</div></div>
+    
+        </section>
+
+        <section id="ice-drinks" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-glass-water"></i> Ice Drinks</h2>
+            <div class="menu-item"><div class="item-details"><h3>ايس كابتشينو</h3></div><div class="item-price">80 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس لاتيه</h3></div><div class="item-price">75 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس لاتيه فليفر</h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ایس سبانش لاتيه</h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس موكا</h3></div><div class="item-price">95 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس كراميل مكياتو</h3></div><div class="item-price">95 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس امريكانو</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>افوجاتو</h3></div><div class="item-price">65 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس ماتشا كلاسيك</h3></div><div class="item-price">115 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس ماتشا فليفر</h3></div><div class="item-price">120 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس ماتشا لاتيه</h3></div><div class="item-price">125 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس لاتيه تيراميسو</h3></div><div class="item-price">115 LE</div></div>
+        </section>
+
+
+        <section id="ice-frappe" class="menu-section">
+            <h2 class="section-title"><i class="fa-frappe"></i> Ice frappe</h2>
+                <div class="menu-item"><div class="item-details"><h3>ايس فرابيه كلاسيك</h3></div><div class="item-price">105 LE</div></div>
+               <div class="menu-item"><div class="item-details"><h3>ايس فرابيتشينو</h3></div><div class="item-price">110 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس فرابيه كراميل</h3></div><div class="item-price">115 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس فرابيه وايت</h3></div><div class="item-price">115 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3> ايس فرابيه نوتيلا</h3></div><div class="item-price">115 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس فرابيه لوتس</h3></div><div class="item-price">115 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>ايس فرابيه بيستاشيو</h3></div><div class="item-price">125 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>فرابيه كوكيز</h3></div><div class="item-price">125 LE</div></div>
+        </section>
+
+
+
+        <section id="fresh-juice" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-lemon"></i> Fresh Juice & Yogurt</h2>
+             <div class="menu-item"><div class="item-details"><h3>ليمون</h3></div><div class="item-price">50 LE</div></div>
+             <div class="menu-item"><div class="item-details"><h3>ليمون نعناع</h3></div><div class="item-price">55 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>مانجو</h3></div><div class="item-price">75 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>اناناس</h3></div><div class="item-price">75 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3> خوخ</h3></div><div class="item-price">75 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>كنتالوب</h3></div><div class="item-price">65 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>بطيخ</h3></div><div class="item-price">70 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>فراولة</h3></div><div class="item-price">65 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>برتقال</h3></div><div class="item-price">60 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>جوافه</h3></div><div class="item-price">65 LE</div></div>
+                              <div class="menu-item"><div class="item-details"><h3>جوافة نعناع</h3></div><div class="item-price">65 LE</div></div>
+                              <div class="menu-item"><div class="item-details"><h3>موز حليب</h3></div><div class="item-price">65 LE</div></div>
+                              <div class="menu-item"><div class="item-details"><h3>كيوي</h3></div><div class="item-price">80 LE</div></div>
+            
+            <h3 style="color:var(--primary-color); margin: 15px 0 10px 0;">🥣 Yogurt (زبادي فواكه)</h3>
+                  <div class="menu-item"><div class="item-details"><h3>زبادي عسل</h3></div><div class="item-price">50 LE</div></div>
+                          <div class="menu-item"><div class="item-details"><h3>زبادي <p> (مانجو / فراولة / موز / كيوي / خوخ / بلوبيري)</p> </h3></div><div class="item-price">85 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>زبادي فواكه فريش</h3></div><div class="item-price">90 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>زبادي فواكه قطع</h3></div><div class="item-price">95 LE</div></div>
+                  <div class="menu-item"><div class="item-details"><h3>زبادي باشون </h3></div><div class="item-price">100 LE</div></div>
+        </section>
+
+        <section id="cocktails" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-martini-glass-citrus"></i> Cocktails </h2>
+                <div class="menu-item"><div class="item-details"><h3>كلاسيك كوكتيل (مانجا - فراولة - اناناس)</h3></div><div class="item-price">90 LE</div></div>
+                <div class="menu-item"><div class="item-details"><h3>هواوي (مانجا - فراولة - موز ) </h3></div><div class="item-price">85 LE</div></div>
+                <div class="menu-item"><div class="item-details"><h3>فلوريدا (مانجا - جوافة - فراولة) </h3></div><div class="item-price">85 LE</div></div>
+                <div class="menu-item"><div class="item-details"><h3>بينا كولادا (جوز هند - اناناس - ايسكريم فانيليا )</h3></div><div class="item-price">95 LE</div></div>
+                <div class="menu-item"><div class="item-details"><h3>باور كوكتيل (كيوي - عسل - مكسرات - ايسكريم فانيليا - افوكادو) </h3></div><div class="item-price">105 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>جوافة حليب</h3></div><div class="item-price">70 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>فراولة ليمون</h3></div><div class="item-price">65 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>فراولة اناناس</h3></div><div class="item-price">70 LE</div></div>
+                  <div class="menu-item"><div class="item-details"><h3>مانجو خوخ</h3></div><div class="item-price">85 LE</div></div>
+                  <div class="menu-item"><div class="item-details"><h3>مانجو موز</h3></div><div class="item-price">85 LE</div></div>
+                  <div class="menu-item"><div class="item-details"><h3>مانجو كيوي</h3></div><div class="item-price">85 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>مانجو باشون</h3></div><div class="item-price">80 LE</div></div>
+
+      </section>
+            <section id="smoothies" class="menu-section">
+               <h2 class="section-title"><i class="fa-solid fa-smooth"></i> Smoothies </h2>
+                          
+
+                    <div class="menu-item"><div class="item-details"><h3>سموزي (ليمون) </h3></div><div class="item-price">60 LE</div></div>
+                    <div class="menu-item"><div class="item-details"><h3>سموزي (ليمون نعناع)</h3></div><div class="item-price">65 LE</div></div>
+                    <div class="menu-item"><div class="item-details"><h3>سموزي (فراولة)</h3></div><div class="item-price">70 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>سموزي (خوخ)</h3></div><div class="item-price">85 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>سموزي (بلوبيري)</h3></div><div class="item-price">70 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>سموزي (بطيخ)</h3></div><div class="item-price">80 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>سموزي (مانجو)</h3></div><div class="item-price">80 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>سموزي (أناناس)</h3></div><div class="item-price">80 LE</div></div>
+                       <div class="menu-item"><div class="item-details"><h3>سموزي (كيوي)</h3></div><div class="item-price">95 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>سموزي (ميكس بيري)</h3></div><div class="item-price">75 LE</div></div>
+         </section>
+
+
+       <section id="mojitos" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-moj"></i> Mojitos's </h2>
+            <div class="menu-item"><div class="item-details"><h3>موهيتو كلاسيك</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>بلو موهيتو</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شيري كولا</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شيري تمبل</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> موهيتو منت</h3></div><div class="item-price"> 60 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>تروبيكال</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>بلو صودا</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>بلو هاواي</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>بلو باشون</h3></div><div class="item-price">70 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>صن رايز</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>جولدن بيتش</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> اليكتريك بلو</h3></div><div class="item-price">75 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>موهيتو انرجي</h3></div><div class="item-price">110 LE</div></div>
+        </section>
+
+        <section id="soft-drinks" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-soda"></i> Soft drinks </h2>
+            <div class="menu-item"><div class="item-details"><h3>كولا</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>سبرايت</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>فانتا</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شويبس (اناناس / يوسفي / ليمون)</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>كولا زيرو</h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>فيوري</h3></div><div class="item-price">40 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>مونستر</h3></div><div class="item-price">65 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ريدبول</h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>مياه معدنية</h3></div><div class="item-price">12 LE</div></div>
+        </section>
+
+
+
+        <section id="avocado-boba-drinks" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-seedling"></i> Avocado & Boba Drinks </h2>
+               <div class="menu-item"><div class="item-details"><h3>افوكادو عسل مكسرات (افوكادو / ايسكريم فانيليا / مكسرات)</h3></div><div class="item-price">95 LE</div></div>
+               <div class="menu-item"><div class="item-details"><h3>افوكادو كراش (افوكادو / ايسكريم فانيليا / عسل / مكسرات / كيوي)</h3></div><div class="item-price">115 LE</div></div>      
+                       <div class="menu-item"><div class="item-details"><h3> (افوكادو / ايسكريم فانيليا / عسل) افوكادو  </h3></div><div class="item-price">90 LE</div></div>
+                         
+             <h3 style="color:var(--primary-color); margin: 15px 0 10px 0;">🧋 Boba Drinks (مشروبات بوبا)</h3>
+                 <div class="menu-item"><div class="item-details"><h3>بوبا لاتيه</h3></div><div class="item-price">100 LE</div></div>
+                 <div class="menu-item"><div class="item-details"><h3>بوبا موهيتو (فراولة / بلوبيري / بطيخ / باشون)</h3></div><div class="item-price">110 LE</div></div>
+
+           </section>
+
+
+
+        <section id="ice-cream-&-fruit-salad-section" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-ice-cream"></i> Ice Cream 🍨 ِ</h2>
+            <div class="menu-item"><div class="item-details"><h3>بولة آيس كريم <p>(مانجو - فراولة - شوكلت - فانيليا - كراميل - بندق)</p></h3></div><div class="item-price">35 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>بولة آيس كريم سنيكرز / موكا</h3></div><div class="item-price">40 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس كريم فروت</h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس ميكساتو (موز / فراولة / مانجو )</h3></div><div class="item-price">80 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ايس كريم مكسرات (اتنين بولة فانيليا + كاجو + لوز + بندق)</h3></div><div class="item-price">85 LE</div></div>
+
+           <h3 style="color:var(--primary-color); margin: 15px 0 10px 0;"> Fruit salad </h3>
+
+            <div class="menu-item"><div class="item-details"><h3>فروت سلاد</h3></div><div class="item-price">70 LE</div></div> 
+            <div class="menu-item"><div class="item-details"><h3>فروت سلاد + ايسكريم فانيليا</h3></div><div class="item-price">100 LE</div></div> 
+
+
+
+  
+           </section>
+
+        <section id="milkshake" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-blender"></i> MilkShake & Madness</h2>
+            <div class="menu-item"><div class="item-details"><h3>ميلك شيك (فانيليا)</h3></div><div class="item-price">105 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك (شوكلت)</h3></div><div class="item-price">110 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك (كراميل)</h3></div><div class="item-price">110 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك (اوريو)</h3></div><div class="item-price">115 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك (بانانا)</h3></div><div class="item-price">115 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ميلك شيك (مانجو)</h3></div><div class="item-price">115 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك (فراولة)</h3></div><div class="item-price">115 LE</div></div>
+                    <div class="menu-item"><div class="item-details"><h3>ميلك شيك (كيوي)</h3></div><div class="item-price">120 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك (كنتالوب)</h3></div><div class="item-price">115 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>ميلك شيك لوتس </h3></div><div class="item-price">110 LE</div></div>
+                    <div class="menu-item"><div class="item-details"><h3>ميلك شيك بيستاشيو </h3></div><div class="item-price">120 LE</div></div>
+                   <div class="menu-item"><div class="item-details"><h3>ميلك شيك كوكيز </h3></div><div class="item-price">110 LE</div></div>
+                   <div class="menu-item"><div class="item-details"><h3>ميلك شيك مورو </h3></div><div class="item-price">110 LE</div></div>
+                  <div class="menu-item"><div class="item-details"><h3>ميلك شيك كيت كات</h3></div><div class="item-price">110 LE</div></div>
+                   <div class="menu-item"><div class="item-details"><h3>ميلك شيك هوهوز</h3></div><div class="item-price">110 LE</div></div>
+
+            
+            <h3 style="color:var(--primary-color); margin: 15px 0 10px 0;">🔥 Madness ركن المادنس</h3>
+            <div class="menu-item"><div class="item-details"><h3>اوريو مادنس</h3></div><div class="item-price">110 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>كيت كات مادنس / فلوتس</h3></div><div class="item-price">120 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>مالتيزر كات مادنس / فروت مادنس / فروت ان كيك / هوهوز</h3></div><div class="item-price">130 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ONE TO ONE مادنس</h3></div><div class="item-price">145 LE</div></div>
+        </section>
+
+        <section id="desserts" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-cookie-bite"></i> Desserts & Bakery</h2>
+            
+            <h3 style="color:var(--primary-color); margin: 15px 0 10px 0;">🧁 ديزيرت / Dessert</h3>
+            <div class="menu-item"><div class="item-details"><h3>تشيز كيك سادة</h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> تشيز <p> (لوتس - نوتيلا - بستاشيو - بلوبيري - فراولة - كراميل)</p> </h3></div><div class="item-price">95 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>مولتن دارك</h3></div><div class="item-price">95 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>مولتن نوتيلا</h3></div><div class="item-price">105 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>فلوتس</h3></div><div class="item-price">115 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>براونيز</h3></div><div class="item-price">95 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> فادج</h3></div><div class="item-price">110 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>تارت لوتس</h3></div><div class="item-price">85 LE</div></div>
+           <div class="menu-item"><div class="item-details"><h3>هوني كيك<h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ريد فيلفت<h3></div><div class="item-price">85 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>ترميسو</h3></div><div class="item-price">120 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> سان استبيان<p> (بيستاشيو / نوتيلا / كراميل / فراولة / بلوبيري )</p></h3></div><div class="item-price">120 LE</div></div>
+
+
+            <h3 style="color:var(--primary-color); margin: 25px 0 10px 0;">🧇 وافل / Waffle</h3>
+            <div class="menu-item"><div class="item-details"><h3>وافل <p> (نوتيلا / وايت / كراميل / لوتس) </p> </h3></div><div class="item-price">90 LE</div></div> 
+            <div class="menu-item"><div class="item-details"><h3>وافل وتش</h3></div><div class="item-price">100 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>وافل هاف اند هاف</h3></div><div class="item-price">120 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>وافل فواكه</h3></div><div class="item-price">145 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>وافل كاب</h3></div><div class="item-price">50 LE</div></div>
+           
+            <h3 style="color:var(--primary-color); margin: 25px 0 10px 0;">🥞 بان كيك / Pancake "24 pc" </h3>
+            <div class="menu-item"><div class="item-details"><h3> بان كيك<p> (نوتيلا / كراميل /  وايت / لوتس)</p> </h3></div><div class="item-price">100 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>بان كيك بيستاشيو</h3></div><div class="item-price">120 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>هاف اند هاف</h3></div><div class="item-price">120 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>فور سيزون</h3></div><div class="item-price">130 LE</div></div>
+                      <div class="menu-item"><div class="item-details"><h3>بان كيك كاب (12 قطعة)</h3></div><div class="item-price">55 LE</div></div>
+
+            <h3 style="color:var(--primary-color); margin: 25px 0 10px 0;">🌯 كريب / Crepe</h3>
+            <div class="menu-item"><div class="item-details"><h3>كريب<p> (نوتيلا / لوتس / وايت) </p> </h3></div><div class="item-price">115 LE</div></div>
+                     <div class="menu-item"><div class="item-details"><h3>كريب بيستاشيو</h3></div><div class="item-price">120 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>كريب فواكه</h3></div><div class="item-price">150 LE</div></div>
+        </section>
+
+        <section id="shisha" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-smog"></i> ركن الشيشة (Shisha)</h2>
+            <div class="menu-item"><div class="item-details"><h3>شيشه قص / شيشه سلوم</h3></div><div class="item-price">25 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شيشه اسكندراني</h3></div><div class="item-price">55 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3> شيشه فاخر</h3></div><div class="item-price">80 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>شيشه ميكس</h3></div><div class="item-price">90 LE</div></div>
+            <div class="menu-item"><div class="item-details"><h3>لي طبي</h3></div><div class="item-price">10 LE</div></div>
+        </section>
+
+    </div>
+
+    <script>
+        function openCategory(evt, categoryId) {
+            const sections = document.getElementsByClassName("menu-section");
+            for (let i = 0; i < sections.length; i++) {
+                sections[i].classList.remove("active");
+            }
+
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+
+            document.getElementById(categoryId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+
+            evt.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+    </script>
+</body>
+</html>
